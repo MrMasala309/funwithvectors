@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fun with vectors</title>
+</head>
+<body>
+    <h1>Fun with vectors!</h1>
+    <div id="inputs" style="padding: 10px;">
+        <input id="scale" type="range" min="10" max="1000" step="10" />
+        <p>Value: <output id="value"></output></p>
+
+        <div class="row-plot">
+            <select onchange="Change()" name="typevec" id="typevec">
+                <option value="coordinate">coordinate</option>
+                <option value="component">component</option>
+                <option value="polar">polar</option>
+            </select>
+            <div id="coordinate">
+                <p>( <input type="number" id="x"> , <input type="number" id="y"> )</p>
+            </div>
+            <div id="component">
+                <p><input id="i">î + <input id="j">ĵ</p>
+            </div>
+            <div id="polar">
+                <p>[<input id="r"> , <input id="theta">°]</p>
+            </div>
+            <button onclick="Plot()">plot</button>
+        </div>
+
+        <div class="row-calculate">
+            <select name="operation" id="operation">
+                <option value="" id=""></option>
+                <option value="delete" id="delete">delete</option>
+                <option value="Relative velocity" id="Relative velocity">Relative velocity</option>
+                <option value="True velocity" id="True velocity">True velocity</option>
+                <option value="add" id="add">add vectors</option>
+                <option value="polar form" id="polar form">polar form</option>
+                <option value="component form" id="component form">component form</option>
+                <option value="dot product" id="dot product">dot product</option>
+                <option value="proj" id="project">vector project</option>
+                <option value="Angle" id="Angle">Angle in between vectors</option>
+                <option value="Resultant force" id="Resultant force">Resultant force</option>
+            </select>
+            <button id="Calculate" onclick="Calculate()">Calculate</button>
+        </div>
+
+        <div class="row-files">
+            <button id="Export">Export plane</button>
+            <input type="file" id="importFile" accept=".json" style="display:none">
+            <button onclick="document.getElementById('importFile').click()">Import JSON</button>
+        </div>
+
+        <p id="vectors"></p>
+        <p id="output">Output</p>
+        <p id="Awnser"></p>
+    </div>
+
+    <div id="canvas">
+        <canvas id="plane" style="border:1px solid #000000;"></canvas>
+    </div>
+
+    <script src="main.js"></script>
+
+    <style>
+        .row-plot,
+        .row-calculate,
+        .row-files {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        #coordinate,
+        #component,
+        #polar {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        input::-webkit-inner-spin-button,
+        input::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        input {
+            text-align: center;
+            width: 50px;
+        }
+
+        button {
+            width: 100px;
+        }
+
+        select {
+            width: 200px;
+        }
+    </style>
+</body>
+</html>
